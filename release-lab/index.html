@@ -2,6 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>От исследования до релиза · Практикум</title>
 <style>
 :root{color-scheme:light;--ink:#221c38;--muted:#514861;--purple:#5735a3;--line:#ded5ee;--bg:#f7f3ff}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.5 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(12px,4vw,36px)}header{color:white;background:linear-gradient(120deg,#392675,#632b86 65%,#843675);border-radius:24px;padding:clamp(22px,6vw,50px)}header p{max-width:58ch;margin:.5rem 0}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.4rem 0 1rem}h2{font-size:clamp(1.35rem,4vw,2rem);line-height:1.1;margin:.25rem 0 .8rem}h3{margin:0;font-size:1.1rem}nav{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}nav a{color:var(--purple);background:white;border:1px solid var(--line);border-radius:24px;padding:.4rem .8rem;text-decoration:none}.panel{padding:clamp(15px,4vw,28px);margin:1rem 0;background:white;border:1px solid var(--line);border-radius:18px}label{display:block;font-weight:650}small,.hint{color:var(--muted)}input,textarea,select{width:100%;margin:.3rem 0 .85rem;padding:.65rem .7rem;border:1px solid #827394;border-radius:8px;font:inherit;color:var(--ink);background:white}textarea{min-height:5rem;resize:vertical}.grid,.matrix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}.matrix{gap:.65rem;margin:1rem 0}.matrix article{padding:.75rem;border-radius:14px;border:1px solid currentColor}.matrix textarea{min-height:6rem;margin-bottom:.5rem}.matrix button{background:white;color:inherit;border:1px solid currentColor;padding:.4rem .6rem}.matrix button[aria-pressed=true]{background:var(--purple);color:white}.S{background:#e2f6ec;color:#15563e}.W{background:#ffe9ea;color:#8c263c}.O{background:#e7f1ff;color:#214f92}.T{background:#fff1cf;color:#74500d}.axis{grid-column:1/-1;font-weight:700;color:#574970;margin:0}.risk,.result{background:#f1eaff;border-left:5px solid var(--purple);padding:.8rem 1rem;border-radius:8px;overflow-wrap:anywhere}.actions{display:flex;gap:.55rem;flex-wrap:wrap}button{border:1px solid var(--purple);border-radius:8px;background:var(--purple);color:white;padding:.65rem .9rem;font:inherit;font-weight:650;cursor:pointer}button.secondary{color:var(--purple);background:white}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #16706d;outline-offset:3px}progress{width:100%;accent-color:var(--purple)}details{margin:.75rem 0}summary{cursor:pointer;color:var(--purple);font-weight:650}@media(max-width:620px){.grid,.matrix{grid-template-columns:minmax(0,1fr)}}
+.readiness{gap:.9rem;margin:1rem 0}.readiness-card{min-width:0;margin:0;padding:12px 16px 5px;border:1px solid var(--line);border-radius:12px;background:#faf7ff}.readiness-card legend{padding:0 6px;color:var(--purple);font-weight:750}.readiness-card .hint{margin:.35rem 0 .85rem}
 </style></head>
 <body><main><header><p>Лингвистический стартап · Практикум</p><h1>От исследования<br>до релиза</h1><p>Соберите план пилота для своего проекта. Определите, что проверит первая версия и по каким данным команда примет решение о выпуске.</p></header>
 <nav aria-label="Разделы"><a href="#project">Проект</a><a href="#version">Первая версия</a><a href="#swot">SWOT</a><a href="#pilot">Пилот</a><a href="#release">Релиз и PDF</a></nav>
@@ -33,14 +34,14 @@
 <label>Метрика и порог успеха<textarea id="metric" required maxlength="1600" placeholder="Например, медианная экономия времени не ниже 25%."></textarea></label>
 <label>Критерий качества и критические ошибки<textarea id="quality" required maxlength="1600" placeholder="Какой дефект заблокирует релиз даже при достижении метрики?"></textarea></label>
 </div></section>
-<section class="panel" id="release"><h2>Готовность и решение о релизе</h2><div class="grid">
-<label>Шкала готовности<select id="scale" required><option value="">Выберите шкалу</option><option value="TRL">TRL · Технологическая</option><option value="MRL">MRL · Производственная</option><option value="CRL">CRL · Рыночная</option><option value="IRL">IRL · Инвестиционная</option></select></label>
-<label>Предполагаемый уровень<select id="level" required disabled><option value="">Сначала выберите шкалу</option></select></label>
-</div><p class="hint" id="scaleHint">Сверьте условия выбранного уровня с таблицей А.1 соответствующего ГОСТа в главе Moodle.</p>
-<div class="grid"><label>Свидетельство и ближайший пробел<textarea id="evidence" required maxlength="1600" placeholder="Какое свидетельство уже есть? Какое условие предстоит проверить?"></textarea></label>
-<label>Условие релиза и действие при неудаче<textarea id="decision" required maxlength="1600" placeholder="Когда выпустите версию? Что доработаете и проверите повторно, если критерии не выполнены?"></textarea></label></div>
+<section class="panel" id="release"><h2>Готовность и решение о релизе</h2><p>Заполните все четыре шкалы. Если данных пока недостаточно, выберите «Уровень пока не подтверждён» и укажите, какого свидетельства не хватает. Условия уровней приведены в таблицах А.1 соответствующих ГОСТов в главе Moodle.</p><div class="grid readiness">
+<fieldset class="readiness-card"><legend>TRL · Технологическая готовность</legend><p class="hint">ГОСТ Р 71726–2024. Какие испытания прошла технология и в каких условиях?</p><label>Предполагаемый уровень<select id="level-TRL" required><option value="">Выберите уровень</option><option value="unconfirmed">Уровень пока не подтверждён</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><label>Свидетельство и ближайший пробел<textarea id="evidence-TRL" required maxlength="1600" placeholder="На чём основана оценка? Каких данных пока не хватает?"></textarea></label></fieldset>
+<fieldset class="readiness-card"><legend>MRL · Производственная готовность</legend><p class="hint">ГОСТ Р 71728–2024. Для цифрового проекта используйте воспроизводимость развёртывания как учебную аналогию.</p><label>Предполагаемый уровень<select id="level-MRL" required><option value="">Выберите уровень</option><option value="unconfirmed">Уровень пока не подтверждён</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label><label>Свидетельство и ближайший пробел<textarea id="evidence-MRL" required maxlength="1600" placeholder="На чём основана оценка? Каких данных пока не хватает?"></textarea></label></fieldset>
+<fieldset class="readiness-card"><legend>CRL · Рыночная готовность</legend><p class="hint">ГОСТ Р 71727–2024. Что показали интервью с покупателями, договорённости о пилоте или продажи?</p><label>Предполагаемый уровень<select id="level-CRL" required><option value="">Выберите уровень</option><option value="unconfirmed">Уровень пока не подтверждён</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><label>Свидетельство и ближайший пробел<textarea id="evidence-CRL" required maxlength="1600" placeholder="На чём основана оценка? Каких данных пока не хватает?"></textarea></label></fieldset>
+<fieldset class="readiness-card"><legend>IRL · Инвестиционная готовность</legend><p class="hint">ГОСТ Р 71729–2024. Чем обоснована потребность в средствах и готовность привлечь инвестиции?</p><label>Предполагаемый уровень<select id="level-IRL" required><option value="">Выберите уровень</option><option value="unconfirmed">Уровень пока не подтверждён</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><label>Свидетельство и ближайший пробел<textarea id="evidence-IRL" required maxlength="1600" placeholder="На чём основана оценка? Каких данных пока не хватает?"></textarea></label></fieldset>
+</div><label>Условие релиза и действие при неудаче<textarea id="decision" required maxlength="1600" placeholder="Когда выпустите версию? Что доработаете и проверите повторно, если критерии не выполнены?"></textarea></label>
 <p id="progressText"></p><progress id="progress" aria-label="Заполнение плана"></progress>
-<div class="actions"><button type="submit" id="download">Скачать PDF для отчёта</button></div><p class="hint">Черновик хранится в этом браузере, если локальное сохранение доступно. PDF включает матрицу SWOT и план пилота.</p><p id="status" role="status"></p></section>
+<div class="actions"><button type="submit" id="download">Скачать PDF для отчёта</button></div><p class="hint">Черновик хранится в этом браузере, если локальное сохранение доступно. PDF включает матрицу SWOT, план пилота и оценки по четырём шкалам готовности.</p><p id="status" role="status"></p></section>
 </form>
 <noscript><p>Для интерактивной матрицы и выгрузки PDF включите JavaScript.</p></noscript></main>
 <script>
@@ -50,31 +51,13 @@ const form=byId('work');
 const controls=[...form.querySelectorAll('input, textarea, select')];
 const names={S:'S · Сильная сторона',W:'W · Слабая сторона',O:'O · Возможность',T:'T · Угроза'};
 const colors={S:'#e2f6ec',W:'#ffe9ea',O:'#e7f1ff',T:'#fff1cf'};
-const scaleInfo={
- TRL:[9,'71726','Например, протокол испытаний технологии и описание условий проверки.'],
- MRL:[10,'71728','Для цифрового проекта обсудите воспроизводимость развёртывания и результаты проверки нагрузки как учебную аналогию.'],
- CRL:[9,'71727','Например, результаты интервью с покупателями, договорённости о пилоте или данные продаж.'],
- IRL:[9,'71729','Например, обоснование финансирования, переговоры с инвесторами и финансовые показатели.']
-};
+const standards={TRL:"71726",MRL:"71728",CRL:"71727",IRL:"71729"};
 const key='psu-release-lab-v2';
 let initial={};
 try { initial=JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch {}
 let focus=Object.hasOwn(names,initial.focus)?initial.focus:'';
 const buttons=[...form.querySelectorAll('[data-focus]')];
 const value=id=>byId(id).value.trim();
-function updateScale(selected=''){
- const spec=scaleInfo[value('scale')];
- const level=byId('level');
- level.replaceChildren(new Option(spec?'Выберите уровень':'Сначала выберите шкалу',''));
- level.disabled=!spec;
- if(spec){
-  for(let i=1;i<=spec[0];i++) level.add(new Option(String(i),String(i)));
-  if(Number(selected)>=1 && Number(selected)<=spec[0]) level.value=selected;
- }
- byId('scaleHint').textContent=spec
-  ? 'ГОСТ Р '+spec[1]+'–2024, таблица А.1. '+spec[2]
-  : 'Сверьте условия выбранного уровня с таблицей А.1 соответствующего ГОСТа в главе Moodle.';
-}
 function refresh(){
  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.focus===focus)));
  byId('focusText').textContent=focus
@@ -90,13 +73,17 @@ function save(){
  try { localStorage.setItem(key,JSON.stringify({...data,focus})); }
  catch { byId('status').textContent='Локальное сохранение недоступно. Скачайте PDF перед закрытием страницы.'; }
 }
+// Keep the level and evidence already saved by the single-scale form.
+if(Object.hasOwn(standards,initial.scale)){
+ const code=initial.scale;
+ initial['level-'+code] ??= initial.level;
+ initial['evidence-'+code] ??= initial.evidence;
+}
 controls.forEach(control=>{
- if(control.id!=='level' && typeof initial[control.id]==='string') control.value=initial[control.id];
+ if(typeof initial[control.id]==='string') control.value=initial[control.id];
 });
-updateScale(initial.level);
 refresh();
-form.addEventListener('input',event=>{
- if(event.target.id==='scale') updateScale();
+form.addEventListener('input',()=>{
  refresh();
  save();
 });
@@ -224,8 +211,11 @@ function renderPages(){
  field('Метрика и порог успеха',value('metric'));
  field('Критерий качества и критические ошибки',value('quality'));
  heading('Готовность и решение о релизе');
- field('Предполагаемый уровень',value('scale')+' '+value('level')+' · ГОСТ Р '+scaleInfo[value('scale')][1]+'–2024');
- field('Свидетельство и ближайший пробел',value('evidence'));
+ for(const [code,standard] of Object.entries(standards)){
+  const level=value('level-'+code);
+  const assessment=level==='unconfirmed'?'Уровень пока не подтверждён':'Уровень '+level;
+  field(code+' · ГОСТ Р '+standard+'–2024',assessment+'\n'+value('evidence-'+code));
+ }
  field('Условие релиза и действие при неудаче',value('decision'));
  return pages;
 }
