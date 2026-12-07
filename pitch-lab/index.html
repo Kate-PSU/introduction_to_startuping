@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Конструктор инвестиционного питча</title>
+<style>
+:root{color-scheme:light;--ink:#27203a;--muted:#564c68;--accent:#5d3c9c;--border:#ded7ea}*{box-sizing:border-box}body{margin:0;background:#f8f6fc;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(16px,5vw,36px)}header{background:#40266d;color:#fff;border-radius:20px;padding:clamp(20px,5vw,42px)}h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.04;margin:.25em 0}h2{font-size:1.45rem;line-height:1.2;margin:.2rem 0}p{margin:.65rem 0}header p{max-width:65ch}.workspace,.card,.portfolio{background:white;border:1px solid var(--border);border-radius:14px;padding:clamp(12px,3vw,24px);margin:1rem 0}.layout{display:grid;grid-template-columns:16rem minmax(0,1fr);gap:1rem;align-items:start}.layout>*{min-width:0}nav{display:grid;gap:.45rem}button,select{font:inherit}button{background:var(--accent);border:1px solid var(--accent);border-radius:8px;color:#fff;padding:.55rem .8rem;cursor:pointer;font-weight:650}button:disabled{opacity:.5;cursor:default}nav button,.secondary{color:var(--accent);background:white;border-color:var(--border);text-align:left}nav button[aria-current=true]{background:#f0e7fd;border-color:var(--accent)}label{display:block;font-weight:650;margin:.7rem 0}textarea,input{display:block;color:inherit;background:#fff;width:100%;margin-top:.25rem;padding:.6rem;border:1px solid #827790;border-radius:8px;font:inherit}textarea{min-height:5rem;resize:vertical}.hint{color:var(--muted)}.goal{padding:.75rem;background:#edf5fa;border-left:4px solid #2e6f95}.actions{display:flex;flex-wrap:wrap;gap:.5rem}.portfolio article{border-bottom:1px solid var(--border);padding:.8rem 0}.portfolio p{white-space:pre-wrap;overflow-wrap:anywhere}progress{width:100%;accent-color:var(--accent)}summary{cursor:pointer;color:var(--accent);font-weight:700}:focus-visible{outline:3px solid #19746c;outline-offset:3px}@media(max-width:680px){.layout{grid-template-columns:1fr}nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><main><header><p>Лингвистический стартап · Подготовка к защите</p><h1>Инвестиционный питч</h1><p>Соберите аргументы, доказательства и заметки для выступления. Скачайте черновик и оформите слайды самостоятельно.</p></header>
+<section class="workspace" aria-label="Проект и выгрузка"><label>Название проекта<input id="project" maxlength="160" placeholder="Например, Глоссарий для технических переводчиков"></label><p id="progressText"></p><progress id="progress" aria-label="Заполненные слайды"></progress><p class="hint">Черновик сохраняется в этом браузере. Текстовый файл можно открыть в редакторе и использовать при подготовке презентации.</p><div class="actions"><button type="button" id="download" disabled>Скачать черновик (.txt)</button></div><p id="status" role="status"></p></section>
+<div class="layout"><aside class="card"><nav id="navigation" aria-label="Слайды"></nav></aside>
+<section class="card"><h2 id="slideTitle" tabindex="-1"></h2><p class="goal" id="goal"></p><p class="hint" id="hint"></p>
+<label>Главный тезис для слайда<textarea id="claim" maxlength="500" placeholder="Что слушатель должен запомнить?"></textarea></label>
+<label>Подтверждение и источник<textarea id="proof" maxlength="1600" placeholder="Данные, результаты проверки, пример или ссылка на материал. Для контактного слайда укажите контакт и следующий шаг."></textarea></label>
+<label>Заметки выступающего <span class="hint">(по желанию)</span><textarea id="notes" maxlength="1600" placeholder="Что поясните устно?"></textarea></label>
+<div class="actions"><button id="prev" type="button" class="secondary">Предыдущий слайд</button><button id="next" type="button">Следующий слайд</button></div></section></div>
+<details class="portfolio"><summary>Просмотреть весь черновик</summary><div id="preview"></div></details><noscript>Включите JavaScript для работы конструктора.</noscript></main>
+<script>
+'use strict';
+const slides=[["Концепт проекта", "Название и одно предложение о продукте", "Для кого продукт, какую задачу он помогает выполнить и какой результат даёт?"], ["Аудитория и проблема", "Один сегмент, один типичный сценарий и одно подтверждение проблемы", "Что происходит сейчас? Кто испытывает трудность, кто принимает решение о покупке, если роли различаются?"], ["Решение", "Как продукт меняет рабочий сценарий", "Покажите входные данные, ключевое действие и результат. Укажите, что входит в первую версию."], ["Финансовая модель и ФЭО", "Как проект приносит выручку и какие ресурсы требует", "Кто платит, за что и сколько? Какие расходы существенны? Укажите период, исходные допущения и формулу выручки."], ["Конкуренты и альтернативы", "Почему выбранный сегмент может предпочесть ваше решение", "С чем сравниваете продукт, включая привычный ручной способ? Назовите критерий и источник сравнения."], ["Текущий статус проекта (xRL)", "Что уже подтверждено и что предстоит проверить", "Укажите подтверждённые или предполагаемые уровни TRL, MRL, CRL и IRL, когда применимо. Для каждой оценки назовите свидетельство или пробел."], ["Команда и компетенции", "Кто отвечает за выполнение плана", "Назовите участников, их роли и релевантные компетенции. Какую компетенцию предстоит привлечь?"], ["Результаты работы над проектом", "Что команда проверила в акселераторе или в рамках курса", "Какой результат получен, чем он подтверждён и какое решение команда приняла на его основе?"], ["Дорожная карта", "Какого результата команда достигнет на следующем этапе", "Укажите ключевые вехи, сроки и измеримый результат. Сверьте с дорожной картой и диаграммой Ганта."], ["Запрос инвестору или партнёру", "Какая поддержка нужна и что она позволит сделать", "Сколько средств или какие ресурсы нужны, на какой срок, на что они пойдут и какой результат обеспечат?"], ["Контакты и следующий шаг", "Как продолжить разговор после выступления", "Укажите контакт представителя команды и предложите конкретный следующий шаг, например встречу для обсуждения пилота."]];
+const key='psu-pitch-lab-v1';
+const fields=[['claim','Главный тезис'],['proof','Подтверждение и источник'],['notes','Заметки выступающего']];
+const get=id=>document.getElementById(id);
+let stored={};
+let storageAvailable=true;
+try { stored=JSON.parse(localStorage.getItem(key)||'{}')||{}; } catch { storageAvailable=false; }
+const drafts=slides.map((_,i)=>Object.fromEntries(fields.map(([id])=>{
+ const text=stored.drafts?.[i]?.[id];
+ return [id,typeof text==='string'?text:''];
+})));
+let active=Number.isInteger(stored.active)&&stored.active>=0&&stored.active<slides.length?stored.active:0;
+get('project').value=typeof stored.project==='string'?stored.project:'';
+function save(){
+ try { localStorage.setItem(key,JSON.stringify({project:get('project').value,drafts,active})); }
+ catch { storageAvailable=false; }
+ if(!storageAvailable) get('status').textContent='Локальное сохранение недоступно. Скачайте черновик перед закрытием страницы.';
+}
+function complete(draft){ return Boolean(draft.claim.trim()&&draft.proof.trim()); }
+const choices=slides.map(([title],i)=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.addEventListener('click',()=>select(i));
+ get('navigation').append(button);
+ return button;
+});
+function refresh(){
+ const count=drafts.filter(complete).length;
+ get('progress').max=slides.length;
+ get('progress').value=count;
+ get('progressText').textContent='Слайды с тезисом и подтверждением: '+count+' из '+slides.length+'.';
+ get('download').disabled=!drafts.some(draft=>fields.some(([id])=>draft[id].trim()));
+ const preview=get('preview');
+ preview.replaceChildren();
+ slides.forEach(([title],i)=>{
+  choices[i].textContent=(i+1)+'. '+title+(complete(drafts[i])?' ✓':'');
+  choices[i].setAttribute('aria-current',String(i===active));
+  const article=document.createElement('article');
+  const h=document.createElement('h3');
+  h.textContent=(i+1)+'. '+title;
+  article.append(h);
+  for(const [id,label] of fields){
+   if(!drafts[i][id].trim()) continue;
+   const p=document.createElement('p');
+   p.textContent=label+'\n'+drafts[i][id].trim();
+   article.append(p);
+  }
+  if(article.children.length===1){
+   const p=document.createElement('p');
+   p.textContent='Пока пусто.';
+   article.append(p);
+  }
+  preview.append(article);
+ });
+}
+function select(index,moveFocus=true){
+ active=index;
+ const [title,goal,hint]=slides[index];
+ get('slideTitle').textContent=(index+1)+'. '+title;
+ get('goal').textContent=goal;
+ get('hint').textContent=hint;
+ fields.forEach(([id])=>{get(id).value=drafts[index][id];});
+ get('prev').disabled=index===0;
+ get('next').disabled=index===slides.length-1;
+ refresh();
+ if(moveFocus){save();get('slideTitle').focus();}
+}
+fields.forEach(([id])=>get(id).addEventListener('input',()=>{
+ drafts[active][id]=get(id).value;
+ refresh();
+ save();
+}));
+get('project').addEventListener('input',save);
+get('prev').addEventListener('click',()=>select(active-1));
+get('next').addEventListener('click',()=>select(active+1));
+function exportText(project,entries){
+ const sections=slides.map(([title],i)=>{
+  const lines=fields.map(([id,label])=>label+'\n'+(entries[i][id].trim()||'—'));
+  return (i+1)+'. '+title+'\n\n'+lines.join('\n\n');
+ });
+ return 'Инвестиционный питч\nПроект: '+(project.trim()||'Без названия')+'\n\n'+sections.join('\n\n');
+}
+get('download').addEventListener('click',()=>{
+ const text=exportText(get('project').value,drafts);
+ const url=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download='pitch-draft.txt';
+ document.body.append(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+ get('status').textContent='Черновик подготовлен к скачиванию.';
+});
+select(active,false);
+if(!storageAvailable) get('status').textContent='Не удалось прочитать сохранённый черновик. Новые записи можно скачать.';
+</script></body></html>
